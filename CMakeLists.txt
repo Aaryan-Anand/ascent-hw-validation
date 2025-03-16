@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.16.0)
 
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
 set(EXTRA_COMPONENT_DIRS 
-    ${CMAKE_CURRENT_SOURCE_DIR}/lib/ascent_r2
+    ${CMAKE_CURRENT_SOURCE_DIR}/lib
     ${CMAKE_CURRENT_SOURCE_DIR}/lib/bno055
     ${CMAKE_CURRENT_SOURCE_DIR}/lib/w25qxx
     ${CMAKE_CURRENT_SOURCE_DIR}/lib/spi
