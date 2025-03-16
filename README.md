@@ -4,11 +4,11 @@ This repository contains the hardware validation and calibration suite for the A
 
 <div align="center" style="display: flex; justify-content: center; gap: 20px;">
   <div style="flex: 1; max-width: 400px;">
-    <img src="docs/images/top.jpg" alt="Ascent R2 PCB Top View" width="100%"/>
+    <img src="docs/images/Ascent R2 Top.heic" alt="Ascent R2 PCB Top View" width="100%"/>
     <p><em>Ascent R2 Flight Computer - Top View</em></p>
   </div>
   <div style="flex: 1; max-width: 400px;">
-    <img src="docs/images/bottom.jpg" alt="Ascent R2 PCB Bottom View" width="100%"/>
+    <img src="docs/images/Ascent R2 Bottom.heic" alt="Ascent R2 PCB Bottom View" width="100%"/>
     <p><em>Ascent R2 Flight Computer - Bottom View</em></p>
   </div>
 </div>
@@ -68,12 +68,12 @@ The validation suite serves four primary purposes:
   * Safety interlocks
 
 <div align="center">
-  <img src="docs/images/render.png" alt="Ascent R2 PCB 3D Render" width="800"/>
+  <img src="docs/images/Ascent R2 Render.PNG" alt="Ascent R2 PCB 3D Render" width="800"/>
   <p><em>Ascent R2 Flight Computer - 3D Render</em></p>
 </div>
 
 <div align="center">
-  <img src="docs/images/labeled.png" alt="Ascent R2 PCB Labeled Components" width="800"/>
+  <img src="docs/images/Ascent R2 Labeled.png" alt="Ascent R2 PCB Labeled Components" width="800"/>
   <p><em>Ascent R2 Flight Computer - Component Layout</em></p>
 </div>
 
