@@ -2,13 +2,13 @@
 
 This repository contains the hardware validation and calibration suite for the Ascent R2 flight computer. The suite is designed to perform comprehensive testing of newly assembled Ascent R2 PCBs to ensure proper hardware functionality and sensor calibration.
 
-<div align="center" style="display: flex; justify-content: center; gap: 20px;">
-  <div style="flex: 1; max-width: 400px;">
-    <img src="docs/images/Ascent_R2_Top.jpg" alt="Ascent R2 PCB Top View" width="40%"/>
+<div align="center" style="display: flex; justify-content: space-between; gap: 20px; margin: 20px;">
+  <div style="flex: 1; text-align: center;">
+    <img src="docs/images/Ascent_R2_Top.jpg" alt="Ascent R2 PCB Top View" style="width: 100%; max-width: 400px;"/>
     <p><em>Ascent R2 Flight Computer - Top View</em></p>
   </div>
-  <div style="flex: 1; max-width: 400px;">
-    <img src="docs/images/Ascent_R2_Bottom.jpg" alt="Ascent R2 PCB Bottom View" width="40%"/>
+  <div style="flex: 1; text-align: center;">
+    <img src="docs/images/Ascent_R2_Bottom.jpg" alt="Ascent R2 PCB Bottom View" style="width: 100%; max-width: 400px;"/>
     <p><em>Ascent R2 Flight Computer - Bottom View</em></p>
   </div>
 </div>
