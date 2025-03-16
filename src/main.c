@@ -22,7 +22,7 @@ void app_main(void)
     // Initialize BNO055 with pins from hardware definition
     esp_err_t ret = bno055_init(I2C_MASTER_SDA_IO, 
                                I2C_MASTER_SCL_IO, 
-                               I2C_MASTER_NUM, 
+                               I2C_MASTER_PORT, 
                                I2C_MASTER_FREQ_HZ);
     if (ret != ESP_OK) {
         printf("Failed to initialize BNO055\n");
