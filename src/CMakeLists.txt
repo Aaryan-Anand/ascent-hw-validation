@@ -1,1 +1,4 @@
-idf_component_register(SRCS SRCS main.c manual_spi_bus.c driver_w25qxx.c driver_w25qxx_interface_template.c driver_w25qxx_basic.c driver_bno055.c)
+idf_component_register(
+    SRCS "main.c"
+    REQUIRES bno055 w25qxx spi bmp390l h3lis331dl sam_m10q
+)
