@@ -1,4 +1,5 @@
 .pio
 .vscode/
+builds/
 ascent-firmware.code-workspace
 *:Zone.Identifier
