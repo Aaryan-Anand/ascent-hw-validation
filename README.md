@@ -4,11 +4,11 @@ This repository contains the hardware validation and calibration suite for the A
 
 <div align="center" style="display: flex; justify-content: center; gap: 20px;">
   <div style="flex: 1; max-width: 400px;">
-    <img src="docs/images/Ascent R2 Top.jpg" alt="Ascent R2 PCB Top View" width="100%"/>
+    <img src="docs/images/Ascent_R2_Top.jpg" alt="Ascent R2 PCB Top View" width="100%"/>
     <p><em>Ascent R2 Flight Computer - Top View</em></p>
   </div>
   <div style="flex: 1; max-width: 400px;">
-    <img src="docs/images/Ascent R2 Bottom.jpg" alt="Ascent R2 PCB Bottom View" width="100%"/>
+    <img src="docs/images/Ascent_R2_Bottom.jpg" alt="Ascent R2 PCB Bottom View" width="100%"/>
     <p><em>Ascent R2 Flight Computer - Bottom View</em></p>
   </div>
 </div>
