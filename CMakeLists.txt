@@ -3,9 +3,10 @@ cmake_minimum_required(VERSION 3.16.0)
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
 set(EXTRA_COMPONENT_DIRS 
     ${CMAKE_CURRENT_SOURCE_DIR}/lib
+    ${CMAKE_CURRENT_SOURCE_DIR}/lib/comm/i2c
+    ${CMAKE_CURRENT_SOURCE_DIR}/lib/comm/spi
     ${CMAKE_CURRENT_SOURCE_DIR}/lib/bno055
     ${CMAKE_CURRENT_SOURCE_DIR}/lib/w25qxx
-    ${CMAKE_CURRENT_SOURCE_DIR}/lib/spi
     ${CMAKE_CURRENT_SOURCE_DIR}/lib/bmp390l
     ${CMAKE_CURRENT_SOURCE_DIR}/lib/h3lis331dl
     ${CMAKE_CURRENT_SOURCE_DIR}/lib/sam_m10q
