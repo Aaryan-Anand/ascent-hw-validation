@@ -19,6 +19,8 @@
 
 void BMPTest(void);
 
+void BNOTest(void);
+
 void app_main(void) {
     // Add delay to allow serial to initialize
     vTaskDelay(pdMS_TO_TICKS(1000));
@@ -27,7 +29,7 @@ void app_main(void) {
     fflush(stdout);
     vTaskDelay(pdMS_TO_TICKS(500));
     
-    //BNOTest();
+    BNOTest();
     BMPTest();
 }
 
@@ -169,10 +171,26 @@ void BNOTest(){
 
     // Main loop
     while (1) {
-        uint8_t sys, gyro, accel, mag;
-        bno055_get_calib(&sys, &gyro, &accel, &mag);
-        printf("Calibration - Sys:%d Gyro:%d Accel:%d Mag:%d\n", 
-               sys, gyro, accel, mag);
-        vTaskDelay(pdMS_TO_TICKS(1000));
+        // Read heading
+        uint8_t eul_h_lsb = readRegister(BNO_EUL_HEADING_LSB_ADDR);
+        uint8_t eul_h_msb = readRegister(BNO_EUL_HEADING_MSB_ADDR);
+
+        // Read pitch
+        uint8_t eul_p_lsb = readRegister(BNO_EUL_PITCH_LSB_ADDR); // LSB of pitch
+        uint8_t eul_p_msb = readRegister(BNO_EUL_PITCH_MSB_ADDR); // MSB of pitch
+
+        // Read roll
+        uint8_t eul_r_lsb = readRegister(BNO_EUL_ROLL_LSB_ADDR);   // LSB of roll
+        uint8_t eul_r_msb = readRegister(BNO_EUL_ROLL_MSB_ADDR);   // MSB of roll
+
+        // Combine MSB and LSB into a single value
+        int16_t heading = (eul_h_msb << 8) | eul_h_lsb; // Combine heading
+        int16_t pitch = (eul_p_msb << 8) | eul_p_lsb;   // Combine pitch
+        int16_t roll = (eul_r_msb << 8) | eul_r_lsb;     // Combine roll
+
+        // Print heading, pitch, and roll in one line
+        printf("Heading: %d, Pitch: %d, Roll: %d\n", heading, pitch, roll);
+
+        vTaskDelay(100 / portTICK_PERIOD_MS);
     }
 }
