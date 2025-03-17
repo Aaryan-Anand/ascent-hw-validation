@@ -18,7 +18,6 @@
 #include "driver_BMP390L.h"
 
 void BMPTest(void);
-
 void BNOTest(void);
 
 void app_main(void) {
@@ -27,9 +26,19 @@ void app_main(void) {
     
     printf("\n\n\nStarting application...\n");
     fflush(stdout);
-    vTaskDelay(pdMS_TO_TICKS(500));
-    
+    vTaskDelay(pdMS_TO_TICKS(500)); 
+    i2c_config_t conf = {
+        .mode = I2C_MODE_MASTER,
+        .sda_io_num = I2C_MASTER_SDA_IO,
+        .scl_io_num = I2C_MASTER_SCL_IO,
+        .master.clk_speed = I2C_MASTER_FREQ_HZ,
+    };
+    i2c_param_config(I2C_NUM_0, &conf);
+    i2c_driver_install(I2C_NUM_0, I2C_MODE_MASTER, 0, 0, 0);
+    // Initialize BNO055 first
     BNOTest();
+    
+    // Then initialize and test BMP390L
     BMPTest();
 }
 
@@ -153,44 +162,45 @@ void BMPTest() {
     }
 }
 
-void BNOTest(){
-    printf("Initializing BNO055...\n");
+void BNOTest() {
+    printf("\n=== BNO055 Hardware Test ===\n");
+    fflush(stdout);
 
     // Initialize BNO055 with pins from hardware definition
-    esp_err_t ret = bno055_init(I2C_MASTER_SDA_IO, 
+    /*esp_err_t ret = bno055_init(I2C_MASTER_SDA_IO, 
                                I2C_MASTER_SCL_IO, 
                                I2C_MASTER_PORT, 
                                I2C_MASTER_FREQ_HZ);
     if (ret != ESP_OK) {
         printf("Failed to initialize BNO055\n");
         return;
-    }
+    }*/
 
     // Set BNO055 mode
     bno055_set_mode(NDOF);
 
     // Main loop
-    while (1) {
+    printf("Reading BNO055 data...\n");
+    for(int i = 0; i < 10; i++) {
         // Read heading
         uint8_t eul_h_lsb = readRegister(BNO_EUL_HEADING_LSB_ADDR);
         uint8_t eul_h_msb = readRegister(BNO_EUL_HEADING_MSB_ADDR);
 
         // Read pitch
-        uint8_t eul_p_lsb = readRegister(BNO_EUL_PITCH_LSB_ADDR); // LSB of pitch
-        uint8_t eul_p_msb = readRegister(BNO_EUL_PITCH_MSB_ADDR); // MSB of pitch
+        uint8_t eul_p_lsb = readRegister(BNO_EUL_PITCH_LSB_ADDR);
+        uint8_t eul_p_msb = readRegister(BNO_EUL_PITCH_MSB_ADDR);
 
         // Read roll
-        uint8_t eul_r_lsb = readRegister(BNO_EUL_ROLL_LSB_ADDR);   // LSB of roll
-        uint8_t eul_r_msb = readRegister(BNO_EUL_ROLL_MSB_ADDR);   // MSB of roll
+        uint8_t eul_r_lsb = readRegister(BNO_EUL_ROLL_LSB_ADDR);
+        uint8_t eul_r_msb = readRegister(BNO_EUL_ROLL_MSB_ADDR);
 
         // Combine MSB and LSB into a single value
-        int16_t heading = (eul_h_msb << 8) | eul_h_lsb; // Combine heading
-        int16_t pitch = (eul_p_msb << 8) | eul_p_lsb;   // Combine pitch
-        int16_t roll = (eul_r_msb << 8) | eul_r_lsb;     // Combine roll
+        int16_t heading = (eul_h_msb << 8) | eul_h_lsb;
+        int16_t pitch = (eul_p_msb << 8) | eul_p_lsb;
+        int16_t roll = (eul_r_msb << 8) | eul_r_lsb;
 
-        // Print heading, pitch, and roll in one line
         printf("Heading: %d, Pitch: %d, Roll: %d\n", heading, pitch, roll);
-
         vTaskDelay(100 / portTICK_PERIOD_MS);
     }
+    printf("\n");
 }
