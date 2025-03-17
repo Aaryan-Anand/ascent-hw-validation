@@ -57,10 +57,12 @@ void BMPTest() {
     printf("=== Current Sensor Configuration ===\n");
     fflush(stdout);
 
-    // 1. Chip ID
-    uint8_t chip_id;
+    // 1. Chip ID and Revision ID
+    uint8_t chip_id, rev_id;
     ret = bmp390_get_chip_id(&chip_id);
+    ret |= bmp390_get_rev_id(&rev_id);
     printf("Chip ID: 0x%02X\n", chip_id);
+    printf("Revision ID: 0x%02X\n", rev_id);
     fflush(stdout);
     vTaskDelay(pdMS_TO_TICKS(100));
 
@@ -96,6 +98,23 @@ void BMPTest() {
     ret = bmp390_get_config(&config);
     printf("IIR Filter: %d\n", config.iir_filter);
     printf("  (0=Bypass, 1=Coeff2, 2=Coeff4, 3=Coeff8, 4=Coeff16, etc)\n");
+    fflush(stdout);
+    vTaskDelay(pdMS_TO_TICKS(100));
+
+    // Add interrupt configuration check
+    bmp390_int_config_t int_cfg;
+    ret = bmp390_get_int_config(&int_cfg);
+    if (ret == ESP_OK) {
+        printf("\nInterrupt Configuration:\n");
+        printf("  - Data Ready Interrupt: %s\n", int_cfg.drdy_en ? "Enabled" : "Disabled");
+        printf("  - FIFO Watermark Interrupt: %s\n", int_cfg.fwtm_en ? "Enabled" : "Disabled");
+        printf("  - FIFO Full Interrupt: %s\n", int_cfg.ffull_en ? "Enabled" : "Disabled");
+        printf("  - Interrupt Latching: %s\n", int_cfg.int_latch ? "Enabled" : "Disabled");
+        printf("  - Output Type: %s\n", int_cfg.int_od ? "Open-Drain" : "Push-Pull");
+        printf("  - Active Level: %s\n", int_cfg.int_level ? "High" : "Low");
+    } else {
+        printf("Failed to read interrupt configuration (error: %d)\n", ret);
+    }
     fflush(stdout);
     vTaskDelay(pdMS_TO_TICKS(100));
 
