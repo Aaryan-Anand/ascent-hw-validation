@@ -106,7 +106,7 @@ void BMPTest(void) {
            I2C_MASTER_SDA_IO, I2C_MASTER_SCL_IO, I2C_MASTER_PORT);
     fflush(stdout);
     
-    esp_err_t ret = bmp390_init(I2C_MASTER_SDA_IO, I2C_MASTER_SCL_IO, I2C_MASTER_PORT, I2C_MASTER_FREQ_HZ);
+    esp_err_t ret = bmp390_init(I2C_MASTER_PORT);
     if (ret != ESP_OK) {
         printf("Failed to initialize BMP390L (error: %d)\n", ret);
         fflush(stdout);

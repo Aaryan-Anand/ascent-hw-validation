@@ -14,17 +14,12 @@
 #include "esp_system.h"
 
 #include "ascent_r2_hardware_definition.h"  // Hardware definitions
-//#include "driver_bno055.h"                  // BNO055 driver
-//#include "driver_BMP390L.h"
+#include "driver_bno055.h"                  // BNO055 driver
+#include "driver_BMP390L.h"
+//#include "driver_H3LIS331DL.h"
 #include "i2c_manager.h"
 
-// Function declarations
-//void BNOTest(void);
-//void BMPTest(void);
-void validate_esp32(void);
-void scan_i2c_bus(void);
-void scan_spi_bus(void);
-void test_flash_manual_spi(void);
+#include "test_functions.h"
 
 void app_main(void) {
     // Add delay to allow serial to initialize
@@ -38,12 +33,10 @@ void app_main(void) {
         printf("Failed to initialize I2C\n");
         return;
     }
-    // Then initialize and test BMP390L
-    //BMPTest();
-    // Initialize BNO055 first
-    //BNOTest();
-    validate_esp32();
-    scan_i2c_bus();
-    scan_spi_bus();
-    test_flash_manual_spi();
+    //validate_esp32();
+    //scan_i2c_bus();
+    //scan_spi_bus();
+    //test_flash_manual_spi();
+    BMPTest();
+    BNOTest();
 }

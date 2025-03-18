@@ -1,0 +1,11 @@
+#ifndef TEST_FUNCTIONS_H
+#define TEST_FUNCTIONS_H
+
+void BNOTest(void);
+void BMPTest(void);
+void validate_esp32(void);
+void scan_i2c_bus(void);
+void scan_spi_bus(void);
+void test_flash_manual_spi(void);
+
+#endif /* TEST_FUNCTIONS_H */ 
