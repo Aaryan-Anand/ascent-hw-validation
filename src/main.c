@@ -37,6 +37,7 @@ void app_main(void) {
     //scan_i2c_bus();
     //scan_spi_bus();
     //test_flash_manual_spi();
-    BMPTest();
-    BNOTest();
+    //BMPTest();
+    //BNOTest();
+    LIS331Test();
 }

@@ -3,6 +3,7 @@
 
 void BNOTest(void);
 void BMPTest(void);
+void LIS331Test(void);
 void validate_esp32(void);
 void scan_i2c_bus(void);
 void scan_spi_bus(void);
