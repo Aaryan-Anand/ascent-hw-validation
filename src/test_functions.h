@@ -8,5 +8,6 @@ void validate_esp32(void);
 void scan_i2c_bus(void);
 void scan_spi_bus(void);
 void test_flash_manual_spi(void);
+void PyroTest(void);
 
 #endif /* TEST_FUNCTIONS_H */ 
