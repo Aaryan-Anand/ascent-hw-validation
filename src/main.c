@@ -13,6 +13,7 @@
 #include "esp_flash.h"
 #include "esp_system.h"
 #include "i2c_manager.h"
+#include "adc_oneshot.h"
 
 #include "ascent_r2_hardware_definition.h"  // Hardware definitions
 
@@ -38,4 +39,45 @@ void app_main(void) {
     //LIS331Test();
     //BMPTest();
     PyroTest();
+    // Initialize ADC for reading GPIO2
+    
 }
+
+
+
+
+
+
+/*adc_oneshot_unit_handle_t adc1_handle;
+    adc_oneshot_unit_init_cfg_t adc_config = {
+        .unit_id = ADC_UNIT_1,
+        .ulp_mode = ADC_ULP_MODE_DISABLE,
+    };
+    ESP_ERROR_CHECK(adc_oneshot_new_unit(&adc_config, &adc1_handle));
+
+    // Configure ADC channel
+    adc_oneshot_chan_cfg_t channel_config = {
+        .bitwidth = ADC_BITWIDTH_DEFAULT,
+        .atten = ADC_ATTEN_DB_11
+    };
+    ESP_ERROR_CHECK(adc_oneshot_config_channel(adc1_handle, ADC_CHANNEL_2, &channel_config));
+
+    // Set up ADC calibration
+    adc_cali_handle_t adc_cali_handle;
+    adc_cali_curve_fitting_config_t cali_config = {
+        .unit_id = ADC_UNIT_1,
+        .chan = ADC_CHANNEL_2,
+        .atten = ADC_ATTEN_DB_11,
+        .bitwidth = ADC_BITWIDTH_DEFAULT
+    };
+    ESP_ERROR_CHECK(adc_cali_create_scheme_curve_fitting(&cali_config, &adc_cali_handle));
+
+    // Continuously read and print voltage
+    while(1) {
+        int adc_raw;
+        int voltage;
+        ESP_ERROR_CHECK(adc_oneshot_read(adc1_handle, ADC_CHANNEL_2, &adc_raw));
+        ESP_ERROR_CHECK(adc_cali_raw_to_voltage(adc_cali_handle, adc_raw, &voltage));
+        printf("Voltage on GPIO2: %d mV\n", voltage);
+        vTaskDelay(pdMS_TO_TICKS(1000));
+    }*/

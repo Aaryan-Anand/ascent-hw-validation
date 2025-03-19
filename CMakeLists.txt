@@ -3,6 +3,7 @@ cmake_minimum_required(VERSION 3.16.0)
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
 set(EXTRA_COMPONENT_DIRS 
     ${CMAKE_CURRENT_SOURCE_DIR}/lib
+    ${CMAKE_CURRENT_SOURCE_DIR}/lib/patch/adc
     ${CMAKE_CURRENT_SOURCE_DIR}/lib/comm/i2c
     ${CMAKE_CURRENT_SOURCE_DIR}/lib/comm/spi
     ${CMAKE_CURRENT_SOURCE_DIR}/lib/bno055
