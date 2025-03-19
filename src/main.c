@@ -12,12 +12,9 @@
 #include "esp_chip_info.h"
 #include "esp_flash.h"
 #include "esp_system.h"
+#include "i2c_manager.h"
 
 #include "ascent_r2_hardware_definition.h"  // Hardware definitions
-#include "driver_bno055.h"                  // BNO055 driver
-#include "driver_BMP390L.h"
-//#include "driver_H3LIS331DL.h"
-#include "i2c_manager.h"
 
 #include "test_functions.h"
 
@@ -37,7 +34,7 @@ void app_main(void) {
     //scan_i2c_bus();
     //scan_spi_bus();
     //test_flash_manual_spi();
-    //BMPTest();
     //BNOTest();
-    LIS331Test();
+    //LIS331Test();
+    //BMPTest();
 }
