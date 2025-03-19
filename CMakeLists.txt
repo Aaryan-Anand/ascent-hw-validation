@@ -10,6 +10,7 @@ set(EXTRA_COMPONENT_DIRS
     ${CMAKE_CURRENT_SOURCE_DIR}/lib/bmp390l
     ${CMAKE_CURRENT_SOURCE_DIR}/lib/h3lis331dl
     ${CMAKE_CURRENT_SOURCE_DIR}/lib/sam_m10q
+    ${CMAKE_CURRENT_SOURCE_DIR}/lib/hardware_io/pyro
     ${CMAKE_CURRENT_SOURCE_DIR}/src
 )
 
