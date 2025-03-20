@@ -31,15 +31,15 @@ void app_main(void) {
         printf("Failed to initialize I2C\n");
         return;
     }
-    //validate_esp32();
-    //scan_i2c_bus();
-    //scan_spi_bus();
-    //test_flash_manual_spi();
-    //BNOTest();
-    //LIS331Test();
-    //BMPTest();
-    //PyroTest();
+    // validate_esp32();
+    // scan_i2c_bus();
+    // scan_spi_bus();
+    // test_flash_manual_spi();
+    // BNOTest();
+    // LIS331Test();
+    // BMPTest();
     PSUTest();
+    //PyroTest();
     // Initialize ADC for reading GPIO2
     
 }
