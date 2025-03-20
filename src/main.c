@@ -39,7 +39,7 @@ void app_main(void) {
     // LIS331Test();
     // BMPTest();
     PSUTest();
-    //PyroTest();
+    PyroTest();
     // Initialize ADC for reading GPIO2
     
 }
