@@ -38,8 +38,9 @@ void app_main(void) {
     // BNOTest();
     // LIS331Test();
     // BMPTest();
-    PSUTest();
-    PyroTest();
+    //PSUTest();
+    //PyroTest();
+    BuzzerTest();
     // Initialize ADC for reading GPIO2
     
 }

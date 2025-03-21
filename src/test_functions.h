@@ -10,5 +10,6 @@ void scan_spi_bus(void);
 void test_flash_manual_spi(void);
 void PyroTest(void);
 void PSUTest(void);
+void BuzzerTest(void);
 
 #endif /* TEST_FUNCTIONS_H */ 
