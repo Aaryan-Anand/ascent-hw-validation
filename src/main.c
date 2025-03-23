@@ -31,10 +31,6 @@ void app_main(void) {
         printf("Failed to initialize I2C\n");
         return;
     }
-<<<<<<< HEAD
-=======
-    
->>>>>>> d617d7f05a0823e2c094d83b82934fe36e764f73
     BuzzerTest();
     validate_esp32();
     scan_i2c_bus();
@@ -44,13 +40,9 @@ void app_main(void) {
     LIS331Test();
     BMPTest();
     PSUTest();
-<<<<<<< HEAD
     PyroTest();
     // Initialize ADC for reading GPIO2
     
-=======
-    PyroTest();   
->>>>>>> d617d7f05a0823e2c094d83b82934fe36e764f73
 }
 
 
