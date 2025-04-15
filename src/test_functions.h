@@ -13,5 +13,6 @@ void PSUTest(void);
 void BuzzerTest(void);
 void lora_test_send(void);
 void lora_test_receive(void);
+void GPS_test(void);
 
 #endif /* TEST_FUNCTIONS_H */ 

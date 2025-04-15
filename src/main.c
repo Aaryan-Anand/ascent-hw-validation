@@ -42,4 +42,6 @@ void app_main(void) {
     PSUTest();
     PyroTest(); //this will not set off pyros.
     lora_test_send();
+    // lora_test_receive();
+    GPS_test();
 }
