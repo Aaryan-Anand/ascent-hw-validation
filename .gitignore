@@ -3,3 +3,4 @@
 builds/
 ascent-firmware.code-workspace
 *:Zone.Identifier
+ascent-drivers

@@ -1,9 +1,3 @@
-[submodule "lib/ascent-hw-validation"]
-	path = lib/ascent-hw-validation
-	url = https://github.com/ASU-SEDS-RD/ascent-hw-validation
-[submodule "lib/ascent-drivers"]
-	path = lib/ascent-drivers
-	url = https://github.com/ASU-SEDS-RD/ascent-drivers
 [submodule "ascent-drivers"]
 	path = ascent-drivers
 	url = https://github.com/ASU-SEDS-RD/ascent-drivers
