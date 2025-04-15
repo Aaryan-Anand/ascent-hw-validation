@@ -12,9 +12,9 @@ set(EXTRA_COMPONENT_DIRS
     ${CMAKE_CURRENT_SOURCE_DIR}/ascent-drivers/bmp390l
     ${CMAKE_CURRENT_SOURCE_DIR}/ascent-drivers/h3lis331dl
     ${CMAKE_CURRENT_SOURCE_DIR}/ascent-drivers/sam_m10q
-    ${CMAKE_CURRENT_SOURCE_DIR}/ascent-drivers/lora
     ${CMAKE_CURRENT_SOURCE_DIR}/ascent-drivers/hardware_io/pyro
     ${CMAKE_CURRENT_SOURCE_DIR}/ascent-drivers/indicator
+    ${CMAKE_CURRENT_SOURCE_DIR}/ascent-drivers/lora
     ${CMAKE_CURRENT_SOURCE_DIR}/src
 )
 

@@ -11,5 +11,7 @@ void test_flash_manual_spi(void);
 void PyroTest(void);
 void PSUTest(void);
 void BuzzerTest(void);
+void lora_test_send(void);
+void lora_test_receive(void);
 
 #endif /* TEST_FUNCTIONS_H */ 

@@ -40,5 +40,6 @@ void app_main(void) {
     LIS331Test();
     BMPTest();
     PSUTest();
-    PyroTest();
+    PyroTest(); //this will not set off pyros.
+    lora_test_send();
 }
